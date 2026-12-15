@@ -63,7 +63,7 @@ const PHOTOS = [
 const FLEURS = ["🌷", "🌹", "🌸", "🌼", "🌻", "💐", "🌺"];
 
 // -------------------------------------------------------------
-//  Poèmes du jour — tous libres de droits
+//  Poèmes du jour — tous libres de droits (30 = un mois)
 // -------------------------------------------------------------
 const POEMES = [
   {
@@ -204,5 +204,444 @@ Brillant à travers leurs larmes.
 
 Là, tout n'est qu'ordre et beauté,
 Luxe, calme et volupté.`,
+  },
+  {
+    titre: "Mon rêve familier",
+    auteur: "Paul Verlaine",
+    texte: `Je fais souvent ce rêve étrange et pénétrant
+D'une femme inconnue, et que j'aime, et qui m'aime,
+Et qui n'est, chaque fois, ni tout à fait la même
+Ni tout à fait une autre, et m'aime et me comprend.
+
+Car elle me comprend, et mon cœur, transparent
+Pour elle seule, hélas ! cesse d'être un problème
+Pour elle seule, et les moiteurs de mon front blême,
+Elle seule les sait rafraîchir, en pleurant.
+
+Est-elle brune, blonde ou rousse ? — Je l'ignore.
+Son nom ? Je me souviens qu'il est doux et sonore
+Comme ceux des aimés que la Vie exila.
+
+Son regard est pareil au regard des statues,
+Et, pour sa voix, lointaine, et calme, et grave, elle a
+L'inflexion des voix chères qui se sont tues.`,
+  },
+  {
+    titre: "Clair de lune",
+    auteur: "Paul Verlaine",
+    texte: `Votre âme est un paysage choisi
+Que vont charmant masques et bergamasques
+Jouant du luth et dansant et quasi
+Tristes sous leurs déguisements fantasques.
+
+Tout en chantant sur le mode mineur
+L'amour vainqueur et la vie opportune,
+Ils n'ont pas l'air de croire à leur bonheur
+Et leur chanson se mêle au clair de lune,
+
+Au calme clair de lune triste et beau,
+Qui fait rêver les oiseaux dans les arbres
+Et sangloter d'extase les jets d'eau,
+Les grands jets d'eau sveltes parmi les marbres.`,
+  },
+  {
+    titre: "En sourdine",
+    auteur: "Paul Verlaine",
+    texte: `Calmes dans le demi-jour
+Que les branches hautes font,
+Pénétrons bien notre amour
+De ce silence profond.
+
+Fondons nos âmes, nos cœurs
+Et nos sens extasiés,
+Parmi les vagues langueurs
+Des pins et des arbousiers.
+
+Ferme tes yeux à demi,
+Croise tes bras sur ton sein,
+Et de ton cœur endormi
+Chasse à jamais tout dessein.
+
+Laissons-nous persuader
+Au souffle berceur et doux
+Qui vient à tes pieds rider
+Les ondes de gazon roux.
+
+Et quand, solennel, le soir
+Des chênes noirs tombera,
+Voix de notre désespoir,
+Le rossignol chantera.`,
+  },
+  {
+    titre: "Harmonie du soir",
+    auteur: "Charles Baudelaire",
+    texte: `Voici venir les temps où vibrant sur sa tige
+Chaque fleur s'évapore ainsi qu'un encensoir ;
+Les sons et les parfums tournent dans l'air du soir ;
+Valse mélancolique et langoureux vertige !
+
+Chaque fleur s'évapore ainsi qu'un encensoir ;
+Le violon frémit comme un cœur qu'on afflige ;
+Valse mélancolique et langoureux vertige !
+Le ciel est triste et beau comme un grand reposoir.
+
+Le violon frémit comme un cœur qu'on afflige,
+Un cœur tendre, qui hait le néant vaste et noir !
+Le ciel est triste et beau comme un grand reposoir ;
+Le soleil s'est noyé dans son sang qui se fige.
+
+Un cœur tendre, qui hait le néant vaste et noir,
+Du passé lumineux recueille tout vestige !
+Le soleil s'est noyé dans son sang qui se fige...
+Ton souvenir en moi luit comme un ostensoir !`,
+  },
+  {
+    titre: "Parfum exotique",
+    auteur: "Charles Baudelaire",
+    texte: `Quand, les deux yeux fermés, en un soir chaud d'automne,
+Je respire l'odeur de ton sein chaleureux,
+Je vois se dérouler des rivages heureux
+Qu'éblouissent les feux d'un soleil monotone ;
+
+Une île paresseuse où la nature donne
+Des arbres singuliers et des fruits savoureux ;
+Des hommes dont le corps est mince et vigoureux,
+Et des femmes dont l'œil par sa franchise étonne.
+
+Guidé par ton odeur vers de charmants climats,
+Je vois un port rempli de voiles et de mâts
+Encor tout fatigués par la vague marine,
+
+Pendant que le parfum des verts tamariniers,
+Qui circule dans l'air et m'enfle la narine,
+Se mêle dans mon âme au chant des mariniers.`,
+  },
+  {
+    titre: "Le Balcon (extrait)",
+    auteur: "Charles Baudelaire",
+    texte: `Mère des souvenirs, maîtresse des maîtresses,
+Ô toi, tous mes plaisirs ! ô toi, tous mes devoirs !
+Tu te rappelleras la beauté des caresses,
+La douceur du foyer et le charme des soirs,
+Mère des souvenirs, maîtresse des maîtresses !`,
+  },
+  {
+    titre: "Mes vers fuiraient, doux et frêles",
+    auteur: "Victor Hugo",
+    texte: `Mes vers fuiraient, doux et frêles,
+Vers votre jardin si beau,
+Si mes vers avaient des ailes,
+Des ailes comme l'oiseau.
+
+Ils voleraient, étincelles,
+Vers votre foyer qui rit,
+Si mes vers avaient des ailes,
+Des ailes comme l'esprit.
+
+Près de vous, purs et fidèles,
+Ils accourraient nuit et jour,
+Si mes vers avaient des ailes,
+Des ailes comme l'amour.`,
+  },
+  {
+    titre: "Si j'étais roi…",
+    auteur: "Victor Hugo",
+    texte: `Enfant ! si j'étais roi, je donnerais l'empire,
+Et mon char, et mon sceptre, et mon peuple à genoux,
+Et ma couronne d'or, et mes bains de porphyre,
+Et mes flottes, à qui la mer ne peut suffire,
+Pour un regard de vous !
+
+Si j'étais Dieu, la terre et l'air avec les ondes,
+Les anges, les démons courbés devant ma loi,
+Et le profond chaos aux entrailles fécondes,
+L'éternité, l'espace, et les cieux, et les mondes,
+Pour un baiser de toi !`,
+  },
+  {
+    titre: "Unité",
+    auteur: "Victor Hugo",
+    texte: `Par-dessus l'horizon aux collines brunies,
+Le soleil, cette fleur des splendeurs infinies,
+Se penchait sur la terre à l'heure du couchant ;
+Une humble marguerite, éclose au bord d'un champ,
+Sur un mur gris, croulant parmi l'avoine folle,
+Blanche, épanouissait sa candide auréole ;
+Et la petite fleur, par-dessus le vieux mur,
+Regardait fixement, dans l'éternel azur,
+Le grand astre épanchant sa lumière immortelle.
+« Et moi, j'ai des rayons aussi ! » lui disait-elle.`,
+  },
+  {
+    titre: "Aimons toujours ! (extrait)",
+    auteur: "Victor Hugo",
+    texte: `Aimons toujours ! aimons encore !
+Quand l'amour s'en va, l'espoir fuit.
+L'amour, c'est le cri de l'aurore,
+L'amour c'est l'hymne de la nuit.
+
+Ce que le flot dit aux rivages,
+Ce que le vent dit aux vieux monts,
+Ce que l'astre dit aux nuages,
+C'est le mot ineffable : Aimons !`,
+  },
+  {
+    titre: "Je vous envoie un bouquet",
+    auteur: "Pierre de Ronsard",
+    texte: `Je vous envoie un bouquet que ma main
+Vient de trier de ces fleurs épanouies ;
+Qui ne les eût à ce vêpre cueillies,
+Chutes à terre elles fussent demain.
+
+Cela vous soit un exemple certain
+Que vos beautés, bien qu'elles soient fleuries,
+En peu de temps cherront toutes flétries,
+Et, comme fleurs, périront tout soudain.
+
+Le temps s'en va, le temps s'en va, ma dame ;
+Las ! le temps non, mais nous nous en allons,
+Et tôt serons étendus sous la lame ;
+
+Et des amours desquelles nous parlons,
+Quand serons morts, n'en sera plus nouvelle.
+Donc, aimez-moi, cependant qu'êtes belle.`,
+  },
+  {
+    titre: "Quand vous serez bien vieille",
+    auteur: "Pierre de Ronsard",
+    texte: `Quand vous serez bien vieille, au soir, à la chandelle,
+Assise auprès du feu, dévidant et filant,
+Direz, chantant mes vers, en vous émerveillant :
+Ronsard me célébrait du temps que j'étais belle.
+
+Lors, vous n'aurez servante oyant telle nouvelle,
+Déjà sous le labeur à demi sommeillant,
+Qui au bruit de mon nom ne s'aille réveillant,
+Bénissant votre nom de louange immortelle.
+
+Je serai sous la terre et fantôme sans os :
+Par les ombres myrteux je prendrai mon repos :
+Vous serez au foyer une vieille accroupie,
+
+Regrettant mon amour et votre fier dédain.
+Vivez, si m'en croyez, n'attendez à demain :
+Cueillez dès aujourd'hui les roses de la vie.`,
+  },
+  {
+    titre: "Baise m'encor",
+    auteur: "Louise Labé",
+    texte: `Baise m'encor, rebaise-moi et baise ;
+Donne m'en un de tes plus savoureux,
+Donne m'en un de tes plus amoureux :
+Je t'en rendrai quatre plus chauds que braise.
+
+Las ! te plains-tu ? Çà, que ce mal j'apaise,
+En t'en donnant dix autres doucereux.
+Ainsi, mêlant nos baisers tant heureux,
+Jouissons-nous l'un de l'autre à notre aise.
+
+Lors double vie à chacun en suivra.
+Chacun en soi et son ami vivra.
+Permets m'Amour penser quelque folie :
+
+Toujours suis mal, vivant discrètement,
+Et ne me puis donner contentement
+Si hors de moi ne fais quelque saillie.`,
+  },
+  {
+    titre: "Je vis, je meurs",
+    auteur: "Louise Labé",
+    texte: `Je vis, je meurs ; je me brûle et me noie ;
+J'ai chaud extrême en endurant froidure :
+La vie m'est et trop molle et trop dure.
+J'ai grands ennuis entremêlés de joie.
+
+Tout à un coup je ris et je larmoie,
+Et en plaisir maint grief tourment j'endure ;
+Mon bien s'en va, et à jamais il dure ;
+Tout en un coup je sèche et je verdoie.
+
+Ainsi Amour inconstamment me mène ;
+Et, quand je pense avoir plus de douleur,
+Sans y penser je me trouve hors de peine.
+
+Puis, quand je crois ma joie être certaine,
+Et être au haut de mon désiré heur,
+Il me remet en mon premier malheur.`,
+  },
+  {
+    titre: "Rêvé pour l'hiver",
+    auteur: "Arthur Rimbaud",
+    texte: `L'hiver, nous irons dans un petit wagon rose
+Avec des coussins bleus.
+Nous serons bien. Un nid de baisers fous repose
+Dans chaque coin moelleux.
+
+Tu fermeras l'œil, pour ne point voir, par la glace,
+Grimacer les ombres des soirs,
+Ces monstruosités hargneuses, populace
+De démons noirs et de loups noirs.
+
+Puis tu te sentiras la joue égratignée...
+Un petit baiser, comme une folle araignée,
+Te courra par le cou...
+
+Et tu me diras : « Cherche ! » en inclinant la tête,
+— Et nous prendrons du temps à trouver cette bête
+— Qui voyage beaucoup...`,
+  },
+  {
+    titre: "Ma Bohème",
+    auteur: "Arthur Rimbaud",
+    texte: `Je m'en allais, les poings dans mes poches crevées ;
+Mon paletot aussi devenait idéal ;
+J'allais sous le ciel, Muse ! et j'étais ton féal ;
+Oh ! là là ! que d'amours splendides j'ai rêvées !
+
+Mon unique culotte avait un large trou.
+— Petit-Poucet rêveur, j'égrenais dans ma course
+Des rimes. Mon auberge était à la Grande-Ourse.
+— Mes étoiles au ciel avaient un doux frou-frou
+
+Et je les écoutais, assis au bord des routes,
+Ces bons soirs de septembre où je sentais des gouttes
+De rosée à mon front, comme un vin de vigueur ;
+
+Où, rimant au milieu des ombres fantastiques,
+Comme des lyres je tirais les élastiques
+De mes souliers blessés, un pied près de mon cœur !`,
+  },
+  {
+    titre: "L'amoureuse",
+    auteur: "Paul Éluard",
+    texte: `Elle est debout sur mes paupières
+Et ses cheveux sont dans les miens,
+Elle a la forme de mes mains,
+Elle a la couleur de mes yeux,
+Elle s'engloutit dans mon ombre
+Comme une pierre sur le ciel.
+
+Elle a toujours les yeux ouverts
+Et ne me laisse pas dormir.
+Ses rêves en pleine lumière
+Font s'évaporer les soleils,
+Me font rire, pleurer et rire,
+Parler sans avoir rien à dire.`,
+  },
+  {
+    titre: "La courbe de tes yeux",
+    auteur: "Paul Éluard",
+    texte: `La courbe de tes yeux fait le tour de mon cœur,
+Un rond de danse et de douceur,
+Auréole du temps, berceau nocturne et sûr,
+Et si je ne sais plus tout ce que j'ai vécu
+C'est que tes yeux ne m'ont pas toujours vu.
+
+Feuilles de jour et mousse de rosée,
+Roseaux du vent, sourires parfumés,
+Ailes couvrant le monde de lumière,
+Bateaux chargés du ciel et de la mer,
+Chasseurs des bruits et sources des couleurs,
+
+Parfums éclos d'une couvée d'aurores
+Qui gît toujours sur la paille des astres,
+Comme le jour dépend de l'innocence
+Le monde entier dépend de tes yeux purs
+Et tout mon sang coule dans leurs regards.`,
+  },
+  {
+    titre: "Chanson de Fortunio",
+    auteur: "Alfred de Musset",
+    texte: `Si vous croyez que je vais dire
+Qui j'ose aimer,
+Je ne saurais, pour un empire,
+Vous la nommer.
+
+Nous allons chanter à la ronde,
+Si vous voulez,
+Que je l'adore et qu'elle est blonde
+Comme les blés.
+
+Je fais ce que sa fantaisie
+Veut m'ordonner,
+Et je puis, s'il lui faut ma vie,
+La lui donner.
+
+Du mal qu'une amour ignorée
+Nous fait souffrir,
+J'en porte l'âme déchirée
+Jusqu'à mourir.
+
+Mais j'aime trop pour que je die
+Qui j'ose aimer,
+Et je veux mourir pour ma mie
+Sans la nommer.`,
+  },
+  {
+    titre: "Rappelle-toi (extrait)",
+    auteur: "Alfred de Musset",
+    texte: `Rappelle-toi, quand l'Aurore craintive
+Ouvre au Soleil son palais enchanté ;
+Rappelle-toi, lorsque la nuit pensive
+Passe en rêvant sous son voile argenté ;
+À l'appel du plaisir lorsque ton sein palpite,
+Aux doux songes du soir lorsque l'ombre t'invite,
+Écoute au fond des bois
+Murmurer une voix :
+Rappelle-toi.`,
+  },
+  {
+    titre: "Le Lac (extrait)",
+    auteur: "Alphonse de Lamartine",
+    texte: `Ô temps ! suspends ton vol, et vous, heures propices !
+Suspendez votre cours :
+Laissez-nous savourer les rapides délices
+Des plus beaux de nos jours !
+
+Assez de malheureux ici-bas vous implorent,
+Coulez, coulez pour eux ;
+Prenez avec leurs jours les soins qui les dévorent ;
+Oubliez les heureux.`,
+  },
+  {
+    titre: "Fantaisie",
+    auteur: "Gérard de Nerval",
+    texte: `Il est un air pour qui je donnerais
+Tout Rossini, tout Mozart et tout Weber,
+Un air très vieux, languissant et funèbre,
+Qui pour moi seul a des charmes secrets !
+
+Or, chaque fois que je viens à l'entendre,
+De deux cents ans mon âme rajeunit :
+C'est sous Louis treize ; et je crois voir s'étendre
+Un coteau vert, que le couchant jaunit,
+
+Puis un château de brique à coins de pierre,
+Aux vitraux teints de rougeâtres couleurs,
+Ceint de grands parcs, avec une rivière
+Baignant ses pieds, qui coule entre des fleurs ;
+
+Puis une dame, à sa haute fenêtre,
+Blonde aux yeux noirs, en ses habits anciens,
+Que, dans une autre existence peut-être,
+J'ai déjà vue... et dont je me souviens !`,
+  },
+  {
+    titre: "Le temps a laissé son manteau",
+    auteur: "Charles d'Orléans",
+    texte: `Le temps a laissé son manteau
+De vent, de froidure et de pluie,
+Et s'est vêtu de broderie,
+De soleil luisant, clair et beau.
+
+Il n'y a bête ni oiseau
+Qu'en son jargon ne chante ou crie :
+Le temps a laissé son manteau.
+
+Rivière, fontaine et ruisseau
+Portent en livrée jolie
+Gouttes d'argent d'orfèvrerie ;
+Chacun s'habille de nouveau :
+Le temps a laissé son manteau.`,
   },
 ];
