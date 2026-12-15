@@ -53,11 +53,41 @@ const MOTS = [
 ];
 
 // -------------------------------------------------------------
-//  Photos (optionnel) : mets tes images dans un dossier "images/"
-//  et ajoute leur nom ici. Si la liste est vide, une fleur s'affiche.
+//  Photos du jour — libres de droits (Unsplash) : fleurs, couples, villes
+//  Tu peux ajouter tes propres photos : mets-les dans un dossier "images/"
+//  et ajoute par exemple "images/nous.jpg" dans la liste.
 // -------------------------------------------------------------
 const PHOTOS = [
-  // "images/nous-plage.jpg",
+  "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1591969851586-adbbd4accf81?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1513061379709-ef0cd1695189?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1615280825886-fa817c0a06cc?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1615966650071-855b15f29ad1?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1505811210036-052144988918?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1783236307381-8057502b2383?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1776620688995-49164dded1a7?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1611416457332-946853cc75d6?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1540076156429-35ffe82b7870?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1514439827219-9137a0b99245?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1775837668055-ecbda8bc66a4?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1782786661309-9a5dc5a4240a?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1605702012553-e954fbde66eb?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1471899236350-e3016bf1e69e?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1541089404510-5c9a779841fc?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1679212839469-fb16a48919ce?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1531819177115-428566ccfb50?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1772274503546-d9e36c8fc418?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1787839947919-f3651f829c35?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1577450775949-58ec8d02cad9?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1602615576820-ea14cf3e476a?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1513279922550-250c2129b13a?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1538998073820-4dfa76300194?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1496602910407-bacda74a0fe4?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=900&q=70&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1785231304192-0f01d869c989?w=900&q=70&auto=format&fit=crop",
 ];
 
 const FLEURS = ["🌷", "🌹", "🌸", "🌼", "🌻", "💐", "🌺"];
