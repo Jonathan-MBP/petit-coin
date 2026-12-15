@@ -27,10 +27,6 @@
     h2 { font-size: 1.3rem; margin-bottom: 18px; line-height: 1.35; }
     .grand { font-size: 3rem; }
     p { line-height: 1.55; margin-bottom: 14px; }
-    .info {
-      background: #eaf7f5; border-left: 4px solid var(--accent2); border-radius: 10px;
-      padding: 12px 14px; font-size: .92rem; color: #35615b; margin: 16px 0 20px;
-    }
 
     .barre { height: 6px; background: var(--clair); border-radius: 6px; margin-bottom: 22px; overflow: hidden; }
     .barre div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
@@ -55,7 +51,7 @@
       flex: 1; padding: 14px; border-radius: 14px; border: none; cursor: pointer;
       font-family: "Poppins", sans-serif; font-size: .95rem;
     }
-    .principal { background: var(--accent); color: white; width: 100%; }
+    .principal { background: var(--accent); color: white; width: 100%; margin-top: 8px; }
     .secondaire { background: #f3efe9; color: var(--doux); }
     .principal:disabled { opacity: .6; cursor: wait; }
 
@@ -72,7 +68,6 @@
       <div class="grand">👋</div>
       <h1 id="titre-intro"></h1>
       <p id="texte-intro"></p>
-      <div class="info" id="info"></div>
       <button class="principal" onclick="commencer()">On y va !</button>
     </section>
 
@@ -112,11 +107,7 @@
 
     document.getElementById("titre-intro").textContent = `Salut ${CONFIG.prenomInvitee} !`;
     document.getElementById("texte-intro").textContent = CONFIG.intro;
-    document.getElementById("info").textContent =
-      `🔒 Tes réponses seront envoyées uniquement à ${CONFIG.expediteur}, par mail. ` +
-      `Aucune question n'est obligatoire, et tu vois tout avant d'envoyer.`;
-    document.getElementById("texte-merci").textContent =
-      `${CONFIG.expediteur} a bien reçu tes réponses. Il te répondra très vite 😊`;
+    document.getElementById("texte-merci").textContent = "Bien reçu ! Je te réponds très vite 😊";
 
     function afficher(id) {
       document.querySelectorAll(".etape").forEach(e => e.classList.remove("active"));
