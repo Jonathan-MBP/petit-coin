@@ -13,7 +13,7 @@ const CONFIG = {
   intro: "J'aimerais vraiment apprendre à te connaître. Pas d'obligation : réponds à ce que tu veux, passe ce que tu ne veux pas. — Jonathan",
 
   // Identifiant Formspree relié à l'adresse mail qui reçoit les réponses
-  formspreeId: "ID_FORMSPREE_DU_FRERE",
+  formspreeId: "xvkrryad",
 };
 
 // type "texte" = réponse libre ; type "choix" = boutons à cliquer

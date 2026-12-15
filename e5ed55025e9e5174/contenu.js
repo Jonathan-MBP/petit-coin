@@ -9,9 +9,8 @@ const CONFIG = {
   // Ton prénom (signature des mots du jour)
   signature: "Jonathan",
 
-  // Identifiant Formspree : crée un formulaire sur https://formspree.io
-  // puis colle ici la fin de l'URL, ex : "https://formspree.io/f/abcdwxyz" -> "abcdwxyz"
-  formspreeId: "TON_ID_FORMSPREE",
+  // Identifiant Formspree
+  formspreeId: "xvkrryad",
 };
 
 // -------------------------------------------------------------
