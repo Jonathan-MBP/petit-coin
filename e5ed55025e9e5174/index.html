@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour toi 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fond: #fdf6f0;
+      --carte: #ffffff;
+      --texte: #4a3b3b;
+      --doux: #9b8585;
+      --accent: #d9737f;
+      --accent-clair: #f7dfe2;
+      --ombre: 0 8px 30px rgba(180, 120, 120, 0.12);
+    }
+    body.soir { --fond: #2b2335; --carte: #3a3046; --texte: #f3e9f0; --doux: #bba9c4; --accent: #f29bb0; --accent-clair: #4d3e5c; --ombre: 0 8px 30px rgba(0,0,0,0.3); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Nunito", sans-serif;
+      background: var(--fond);
+      color: var(--texte);
+      min-height: 100vh;
+      transition: background .4s, color .4s;
+    }
+    .page { max-width: 560px; margin: 0 auto; padding: 32px 20px 100px; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    .date { color: var(--doux); font-size: .9rem; text-transform: capitalize; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: 2.2rem; font-weight: 600; margin: 6px 0 4px; }
+    .fleur { font-size: 3rem; margin-top: 8px; animation: flotte 4s ease-in-out infinite; }
+    @keyframes flotte { 50% { transform: translateY(-6px) rotate(4deg); } }
+    .photo { width: 100%; border-radius: 18px; margin-top: 14px; box-shadow: var(--ombre); }
+
+    .carte {
+      background: var(--carte);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--ombre);
+      margin-bottom: 18px;
+      animation: apparait .4s ease;
+    }
+    @keyframes apparait { from { opacity: 0; transform: translateY(8px); } }
+    .carte h2 { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 12px; }
+    .petit { color: var(--doux); font-size: .85rem; }
+
+    .poeme { font-family: "Cormorant Garamond", serif; font-size: 1.2rem; line-height: 1.6; white-space: pre-line; font-style: italic; }
+    .auteur { text-align: right; margin-top: 12px; color: var(--doux); }
+    .mot { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; line-height: 1.4; text-align: center; }
+    .signature { text-align: right; margin-top: 10px; color: var(--accent); font-style: italic; }
+
+    textarea {
+      width: 100%; min-height: 110px; padding: 14px;
+      border: 2px solid var(--accent-clair); border-radius: 14px;
+      background: transparent; color: var(--texte);
+      font-family: inherit; font-size: 1rem; resize: vertical;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+    button.envoyer {
+      margin-top: 12px; width: 100%; padding: 14px;
+      border: none; border-radius: 14px;
+      background: var(--accent); color: white;
+      font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    button.envoyer:disabled { opacity: .6; cursor: wait; }
+    .statut { margin-top: 10px; text-align: center; font-size: .95rem; min-height: 1.2em; }
+
+    .humeurs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
+    .humeurs button {
+      font-size: 1.9rem; width: 58px; height: 58px; border-radius: 50%;
+      border: 2px solid transparent; background: var(--accent-clair); cursor: pointer;
+      transition: transform .15s;
+    }
+    .humeurs button.choisie { border-color: var(--accent); transform: scale(1.12); }
+
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      display: flex; justify-content: space-around;
+      background: var(--carte); box-shadow: 0 -4px 20px rgba(0,0,0,.08);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    }
+    nav button {
+      flex: 1; background: none; border: none; color: var(--doux);
+      font-family: inherit; font-size: .72rem; cursor: pointer; padding: 4px 0;
+    }
+    nav button span { display: block; font-size: 1.4rem; margin-bottom: 2px; }
+    nav button.actif { color: var(--accent); font-weight: 600; }
+    .onglet { display: none; }
+    .onglet.actif { display: block; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="date" id="date"></div>
+      <h1 id="salut"></h1>
+      <div id="visuel"></div>
+    </header>
+
+    <section class="onglet actif" id="accueil">
+      <div class="carte">
+        <h2 id="question"></h2>
+        <textarea id="reponse-question" placeholder="Écris-moi ici…"></textarea>
+        <button class="envoyer" data-type="Réponse" data-champ="reponse-question">Envoyer 💌</button>
+        <div class="statut"></div>
+      </div>
+    </section>
+
+    <section class="onglet" id="poeme">
+      <div class="carte">
+        <h2 id="poeme-titre"></h2>
+        <div class="poeme" id="poeme-texte"></div>
+        <div class="auteur" id="poeme-auteur"></div>
+      </div>
+    </section>
+
+    <section class="onglet" id="mot">
+      <div class="carte">
+        <p class="petit">Mot du jour</p><br />
+        <div class="mot" id="mot-texte"></div>
+        <div class="signature" id="signature"></div>
+      </div>
+    </section>
+
+    <section class="onglet" id="humeur">
+      <div class="carte">
+        <h2>Ton humeur du jour</h2>
+        <div class="humeurs" id="humeurs"></div>
+        <textarea id="reponse-humeur" placeholder="Tu veux m'en dire plus ? (facultatif)"></textarea>
+        <button class="envoyer" data-type="Humeur" data-champ="reponse-humeur">Envoyer 💌</button>
+        <div class="statut"></div>
+      </div>
+    </section>
+
+    <section class="onglet" id="idee">
+      <div class="carte">
+        <h2>Une idée pour demain ?</h2>
+        <p class="petit">Un truc à faire ensemble, une envie, un film, un resto… je reçois tout.</p><br />
+        <textarea id="reponse-idee" placeholder="Demain, j'aimerais…"></textarea>
+        <button class="envoyer" data-type="Idée pour demain" data-champ="reponse-idee">Envoyer 💌</button>
+        <div class="statut"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav>
+    <button class="actif" data-onglet="accueil"><span>🏡</span>Accueil</button>
+    <button data-onglet="poeme"><span>📜</span>Poème</button>
+    <button data-onglet="mot"><span>💌</span>Mot</button>
+    <button data-onglet="humeur"><span>🌤️</span>Humeur</button>
+    <button data-onglet="idee"><span>✨</span>Demain</button>
+  </nav>
+
+  <script src="contenu.js"></script>
+  <script>
+    const maintenant = new Date();
+    const heure = maintenant.getHours();
+
+    const debutAnnee = new Date(maintenant.getFullYear(), 0, 0);
+    const jour = Math.floor((maintenant - debutAnnee) / 86400000);
+    const duJour = (liste) => liste[jour % liste.length];
+
+    let moment, salutation;
+    if (heure >= 5 && heure < 12)       { moment = "matin";     salutation = "Bonjour"; }
+    else if (heure >= 12 && heure < 18) { moment = "apresmidi"; salutation = "Coucou"; }
+    else if (heure >= 18 && heure < 23) { moment = "soir";      salutation = "Bonsoir"; }
+    else                                { moment = "nuit";      salutation = "Encore debout"; }
+    if (moment === "soir" || moment === "nuit") document.body.classList.add("soir");
+
+    document.getElementById("date").textContent =
+      maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    document.getElementById("salut").textContent = `${salutation} ${CONFIG.prenom}`;
+
+    const visuel = document.getElementById("visuel");
+    if (PHOTOS.length > 0) {
+      const img = document.createElement("img");
+      img.src = duJour(PHOTOS);
+      img.alt = "Photo du jour";
+      img.className = "photo";
+      visuel.appendChild(img);
+    } else {
+      visuel.innerHTML = `<div class="fleur">${duJour(FLEURS)}</div>`;
+    }
+
+    document.getElementById("question").textContent = duJour(QUESTIONS[moment]);
+    const poeme = duJour(POEMES);
+    document.getElementById("poeme-titre").textContent = poeme.titre;
+    document.getElementById("poeme-texte").textContent = poeme.texte;
+    document.getElementById("poeme-auteur").textContent = "— " + poeme.auteur;
+    document.getElementById("mot-texte").textContent = duJour(MOTS);
+    document.getElementById("signature").textContent = "— " + CONFIG.signature;
+
+    const HUMEURS = { "😊": "Heureuse", "🥰": "Amoureuse", "😌": "Sereine", "😴": "Fatiguée", "😔": "Triste", "😤": "Énervée", "🤒": "Pas en forme" };
+    let humeurChoisie = null;
+    const zoneHumeurs = document.getElementById("humeurs");
+    for (const [emoji, nom] of Object.entries(HUMEURS)) {
+      const b = document.createElement("button");
+      b.textContent = emoji;
+      b.title = nom;
+      b.onclick = () => {
+        humeurChoisie = `${emoji} ${nom}`;
+        zoneHumeurs.querySelectorAll("button").forEach(x => x.classList.remove("choisie"));
+        b.classList.add("choisie");
+      };
+      zoneHumeurs.appendChild(b);
+    }
+
+    document.querySelectorAll("nav button").forEach(bouton => {
+      bouton.onclick = () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("actif"));
+        document.querySelectorAll(".onglet").forEach(o => o.classList.remove("actif"));
+        bouton.classList.add("actif");
+        document.getElementById(bouton.dataset.onglet).classList.add("actif");
+        window.scrollTo(0, 0);
+      };
+    });
+
+    document.querySelectorAll("button.envoyer").forEach(bouton => {
+      bouton.onclick = async () => {
+        const type = bouton.dataset.type;
+        const champ = document.getElementById(bouton.dataset.champ);
+        const statut = bouton.nextElementSibling;
+        const texte = champ.value.trim();
+
+        if (type === "Humeur" && !humeurChoisie) { statut.textContent = "Choisis d'abord une humeur 🙂"; return; }
+        if (type !== "Humeur" && !texte)         { statut.textContent = "Écris-moi quelque chose d'abord 🙂"; return; }
+
+        const donnees = new FormData();
+        donnees.append("_subject", `💌 ${type} de ${CONFIG.prenom}`);
+        donnees.append("type", type);
+        donnees.append("date", maintenant.toLocaleString("fr-FR"));
+        if (type === "Réponse") donnees.append("question", document.getElementById("question").textContent);
+        if (type === "Humeur")  donnees.append("humeur", humeurChoisie);
+        donnees.append("message", texte || "(pas de message)");
+
+        bouton.disabled = true;
+        statut.textContent = "Envoi…";
+        try {
+          const rep = await fetch(`https://formspree.io/f/${CONFIG.formspreeId}`, {
+            method: "POST",
+            body: donnees,
+            headers: { Accept: "application/json" },
+          });
+          if (!rep.ok) throw new Error(rep.status);
+          statut.textContent = "Bien reçu, merci 💖";
+          champ.value = "";
+        } catch (e) {
+          statut.textContent = "Oups, ça n'est pas parti. Réessaie dans un instant.";
+        } finally {
+          bouton.disabled = false;
+        }
+      };
+    });
+  </script>
+</body>
+</html>

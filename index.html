@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenue ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Nunito", sans-serif;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #fbe3e8 0%, #e3ecfb 100%);
+      color: #3d3a4a; padding: 20px;
+    }
+    .boite {
+      background: white; border-radius: 24px; padding: 36px 28px;
+      width: 100%; max-width: 400px; text-align: center;
+      box-shadow: 0 10px 40px rgba(100, 90, 130, 0.15);
+    }
+    .icone { font-size: 2.6rem; }
+    h1 { font-family: "Cormorant Garamond", serif; font-size: 2rem; margin: 10px 0 6px; }
+    p { color: #8a8599; margin-bottom: 22px; }
+    input {
+      width: 100%; padding: 14px; font-size: 1.05rem; text-align: center;
+      border: 2px solid #e6e1ef; border-radius: 14px; font-family: inherit;
+    }
+    input:focus { outline: none; border-color: #a58fd6; }
+    button {
+      margin-top: 14px; width: 100%; padding: 14px; border: none; border-radius: 14px;
+      background: #a58fd6; color: white; font-size: 1rem; font-weight: 600;
+      font-family: inherit; cursor: pointer;
+    }
+    .erreur { margin-top: 12px; min-height: 1.3em; color: #c0607a; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <form class="boite" id="form">
+    <div class="icone">✨</div>
+    <h1>Qui es-tu ?</h1>
+    <p>Écris ton prénom pour entrer.</p>
+    <input id="prenom" autocomplete="given-name" placeholder="Ton prénom" autofocus />
+    <button type="submit">Entrer</button>
+    <div class="erreur" id="erreur"></div>
+  </form>
+
+  <script>
+    // Les prénoms ne sont pas écrits ici : seulement leur empreinte (PBKDF2-SHA256, salée).
+    // Le nom du dossier = cette empreinte.
+    const SEL = "8ce82dafbc03a8cc1f8e1234cb89b13f";
+    const ITERATIONS = 200000;
+    const ACCES = [
+      "e5ed55025e9e5174",
+      "CODE_PRENOM_2",
+    ];
+
+    // Enlève accents, espaces et majuscules
+    const nettoyer = (s) =>
+      s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "").toLowerCase();
+
+    async function empreinte(prenom) {
+      const enc = new TextEncoder();
+      const cle = await crypto.subtle.importKey("raw", enc.encode(prenom), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", hash: "SHA-256", salt: enc.encode(SEL), iterations: ITERATIONS }, cle, 256);
+      return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+    }
+
+    const erreur = document.getElementById("erreur");
+    document.getElementById("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const saisi = nettoyer(document.getElementById("prenom").value);
+      if (!saisi) { erreur.textContent = "Écris ton prénom d'abord."; return; }
+      erreur.textContent = "…";
+      const code = await empreinte(saisi);
+      if (ACCES.includes(code)) {
+        window.location.href = code + "/";
+      } else {
+        erreur.textContent = "Désolé, vous n'êtes pas la cible.";
+      }
+    };
+  </script>
+</body>
+</html>
