@@ -1,18 +1,18 @@
 // =============================================================
-//  CONTENU DU SITE "FAISONS CONNAISSANCE" — à modifier par ton frère
+//  CONTENU DU SITE "FAISONS CONNAISSANCE"
 // =============================================================
 
 const CONFIG = {
-  // Prénom de ton frère : c'est lui qui reçoit les réponses, et c'est affiché clairement
-  expediteur: "Mon frère",
+  // Prénom de celui qui reçoit les réponses
+  expediteur: "Jonathan",
 
   // Comment saluer la personne (on n'écrit pas son prénom ici : le dépôt est public)
   prenomInvitee: "toi",
 
-  // Petit mot d'introduction, écrit par ton frère avec ses propres mots
-  intro: "J'aimerais vraiment apprendre à te connaître. Pas d'obligation : réponds à ce que tu veux, passe ce que tu ne veux pas.",
+  // Petit mot d'introduction
+  intro: "J'aimerais vraiment apprendre à te connaître. Pas d'obligation : réponds à ce que tu veux, passe ce que tu ne veux pas. — Jonathan",
 
-  // Identifiant Formspree relié à l'adresse mail de ton frère
+  // Identifiant Formspree relié à l'adresse mail qui reçoit les réponses
   formspreeId: "ID_FORMSPREE_DU_FRERE",
 };
 
