@@ -156,6 +156,7 @@
   </nav>
 
   <script src="contenu.js"></script>
+  <script src="calendrier.js"></script>
   <script>
     const maintenant = new Date();
     const heure = maintenant.getHours();
@@ -187,11 +188,15 @@
     }
 
     document.getElementById("question").textContent = duJour(QUESTIONS[moment]);
-    const poeme = duJour(POEMES);
+    // Contenu prévu pour la date du jour (calendrier.js), sinon les listes habituelles
+    const cle = [maintenant.getFullYear(), maintenant.getMonth() + 1, maintenant.getDate()]
+      .map(n => String(n).padStart(2, "0")).join("-");
+    const special = typeof CALENDRIER !== "undefined" ? CALENDRIER[cle] : undefined;
+    const poeme = special || duJour(POEMES);
     document.getElementById("poeme-titre").textContent = poeme.titre;
     document.getElementById("poeme-texte").textContent = poeme.texte;
     document.getElementById("poeme-auteur").textContent = "— " + poeme.auteur;
-    document.getElementById("mot-texte").textContent = duJour(MOTS);
+    document.getElementById("mot-texte").textContent = special ? special.mot : duJour(MOTS);
     document.getElementById("signature").textContent = "— " + CONFIG.signature;
 
     const HUMEURS = { "😊": "Heureuse", "🥰": "Amoureuse", "😌": "Sereine", "😴": "Fatiguée", "😔": "Triste", "😤": "Énervée", "🤒": "Pas en forme" };
